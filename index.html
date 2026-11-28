@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caesar Cipher Modular</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="head">
+      <h1>Caesar Cipher Modular</h1>
+      <p class="lead">Enkripsi dan dekripsi nama lengkap dan tanggal lahir dengan aritmetika modulo.</p>
+    </header>
+
+    <!-- KUNCI -->
+    <section class="keycard" aria-label="Kunci">
+      <div class="keyrow">
+        <span class="keylabel">Kunci</span>
+        <button type="button" class="round" id="keyMinus" aria-label="Kurangi kunci">−</button>
+        <label class="keyval" for="key"><span>k =</span>
+          <input id="key" type="number" min="1" max="25" value="3" inputmode="numeric">
+        </label>
+        <button type="button" class="round" id="keyPlus" aria-label="Tambah kunci">+</button>
+        <input type="range" id="keyRange" min="1" max="25" value="3" aria-label="Geser untuk memilih kunci">
+      </div>
+      <p class="formulas">
+        <code class="fe" id="fEnc"></code>
+        <code class="fd" id="fDec"></code>
+      </p>
+      <p class="hint" id="fNote"></p>
+    </section>
+
+    <div class="panels">
+
+      <!-- ENKRIPSI -->
+      <section class="panel enc" aria-labelledby="h-enc">
+        <h2 id="h-enc">Enkripsi</h2>
+
+        <div class="field">
+          <label for="name">Nama lengkap</label>
+          <input id="name" type="text" maxlength="60" placeholder="Contoh: Budi Santoso" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="date">Tanggal lahir</label>
+          <input id="date" type="text" maxlength="10" inputmode="numeric" placeholder="dd-mm-yyyy" autocomplete="off">
+          <p class="hint" id="dateHint"></p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn solid" id="btnExample">Isi contoh</button>
+          <button type="button" class="btn" id="btnClear">Kosongkan</button>
+        </div>
+
+        <h3>Hasil sandi</h3>
+        <div class="result">
+          <span class="lab">Nama</span>
+          <div class="tiles" id="tilesEncName" data-text=""></div>
+          <button type="button" class="copy" data-copy="tilesEncName">Salin</button>
+        </div>
+        <div class="result">
+          <span class="lab">Tanggal lahir</span>
+          <div class="tiles" id="tilesEncDate" data-text=""></div>
+          <button type="button" class="copy" data-copy="tilesEncDate">Salin</button>
+        </div>
+
+        <div class="explain" id="expEnc" aria-live="polite"></div>
+      </section>
+
+      <!-- DEKRIPSI -->
+      <section class="panel dec" aria-labelledby="h-dec">
+        <h2 id="h-dec">Dekripsi</h2>
+
+        <div class="field">
+          <label for="decNameIn">Nama sandi</label>
+          <input id="decNameIn" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="decDateIn">Tanggal sandi</label>
+          <input id="decDateIn" type="text" maxlength="10" inputmode="numeric" placeholder="00-00-0000" autocomplete="off">
+          <p class="hint">Terisi otomatis dari hasil enkripsi. Boleh diganti dengan teks sandi lain.</p>
+        </div>
+
+        <h3>Hasil asli</h3>
+        <div class="result">
+          <span class="lab">Nama</span>
+          <div class="tiles" id="tilesDecName" data-text=""></div>
+          <button type="button" class="copy" data-copy="tilesDecName">Salin</button>
+        </div>
+        <div class="result">
+          <span class="lab">Tanggal lahir</span>
+          <div class="tiles" id="tilesDecDate" data-text=""></div>
+          <button type="button" class="copy" data-copy="tilesDecDate">Salin</button>
+        </div>
+        <p class="verdict" id="verdict" hidden></p>
+
+        <div class="explain" id="expDec" aria-live="polite"></div>
+      </section>
+
+    </div>
+
+    <!-- KONSEP -->
+    <section class="concept" aria-labelledby="h-concept">
+      <h2 id="h-concept">Konsep yang dipakai</h2>
+      <ul>
+        <li id="c1"></li>
+        <li id="c2"></li>
+        <li id="c3"></li>
+        <li id="c4"></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
